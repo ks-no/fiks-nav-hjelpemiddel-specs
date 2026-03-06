@@ -2,6 +2,9 @@ openapi: "3.0.3"
 info:
   title: "Nav's hjelpemiddel-api"
   description: "Et REST-api for utveksling av data mellom kommune og stat (Nav) på hjelpemiddelområdet."
+  license:
+    name: "MIT"
+    url: "https://opensource.org/licenses/MIT"
   version: "3.0.0"
 servers:
   - url: https://api.fiks.ks.no
@@ -13,6 +16,7 @@ servers:
 paths:
   /nav-hjelpemiddel/api/{paaVegneAvFiksOrg}/kommune/{kommunenummer}/rest/v3/grunndata/produkter:
     post:
+      summary: ""
       operationId: getHjelpemiddelGrunndata
       tags:
         - Grunndata
@@ -167,6 +171,7 @@ paths:
                         type: object
 
   /nav-hjelpemiddel/api/{paaVegneAvFiksOrg}/kommune/{kommunenummer}/rest/v3/kvitteringer:
+    summary: ""
     get:
       operationId: getHjelpemiddelKvitteringer
       tags:
@@ -267,6 +272,7 @@ paths:
                           type: object
 
   /nav-hjelpemiddel/api/{paaVegneAvFiksOrg}/kommune/{kommunenummer}/rest/v3/kvitteringer/{behovsmeldingId}/pdf:
+    summary: ""
     get:
       operationId: getHjelpemiddelKvitteringPdf
       tags:
@@ -310,6 +316,7 @@ paths:
                 type: string
                 format: binary
   /nav-hjelpemiddel/api/{paaVegneAvFiksOrg}/kommune/{kommunenummer}/rest/v3/logistikk:
+    summary: ""
     get:
       operationId: getHjelpemiddelLogistikk
       tags:
