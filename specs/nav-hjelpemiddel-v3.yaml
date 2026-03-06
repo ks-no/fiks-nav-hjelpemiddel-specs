@@ -16,7 +16,7 @@ servers:
 paths:
   /nav-hjelpemiddel/api/{paaVegneAvFiksOrg}/kommune/{kommunenummer}/rest/v3/grunndata/produkter:
     post:
-      summary: ""
+      summary: "getHjelpemiddelGrunndata"
       operationId: getHjelpemiddelGrunndata
       tags:
         - Grunndata
@@ -67,6 +67,8 @@ paths:
           required: false
           description: "Unik id som kan brukes til å korrelere logger på tvers av systemer"
       responses:
+        "400":
+          description: "Bad Request"
         "200":
           description: "Ok"
           content:
@@ -171,8 +173,8 @@ paths:
                         type: object
 
   /nav-hjelpemiddel/api/{paaVegneAvFiksOrg}/kommune/{kommunenummer}/rest/v3/kvitteringer:
-    summary: ""
     get:
+      summary: "getHjelpemiddelKvitteringer"
       operationId: getHjelpemiddelKvitteringer
       tags:
         - Kvitteringer
@@ -272,8 +274,9 @@ paths:
                           type: object
 
   /nav-hjelpemiddel/api/{paaVegneAvFiksOrg}/kommune/{kommunenummer}/rest/v3/kvitteringer/{behovsmeldingId}/pdf:
-    summary: ""
+
     get:
+      summary: "getHjelpemiddelKvitteringPdf"
       operationId: getHjelpemiddelKvitteringPdf
       tags:
         - Kvitteringer
@@ -316,9 +319,9 @@ paths:
                 type: string
                 format: binary
   /nav-hjelpemiddel/api/{paaVegneAvFiksOrg}/kommune/{kommunenummer}/rest/v3/logistikk:
-    summary: ""
     get:
       operationId: getHjelpemiddelLogistikk
+      summary: "getHjelpemiddelLogistikk"
       tags:
         - Logistikk
       description: "Hent ordrelinjer for en gitt kommune"
